@@ -1,0 +1,264 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <div class="greeting">
+          <h1 class="welcome-title">
+            <span class="greeting-text">Welcome back,</span>
+            <span class="user-name">{{ currentUser?.name || 'User' }}! 👋</span>
+          </h1>
+          <p class="welcome-subtitle">Here's your financial overview for this month</p>
+        </div>
+        <div class="date-info">
+          <div class="current-date">{{ getCurrentDate() }}</div>
+          <div class="time-period">This Month</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button routerLink="/expenses/add" class="btn btn-primary">
+        <i class="icon">+</i>
+        <span>Add Expense</span>
+      </button>
+      <button routerLink="/incomes/add" class="btn btn-secondary">
+        <i class="icon">+</i>
+        <span>Add Income</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-content">
+      <div class="loading-spinner">⏳</div>
+      <h3>Loading your dashboard...</h3>
+      <p>Preparing your financial insights</p>
+    </div>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div *ngIf="!isLoading" class="dashboard-content">
+    <!-- Stats Flashcards -->
+    <div class="flashcard-grid">
+      <div class="flashcard">
+        <div class="flashcard-header">
+          <h3 class="flashcard-title">Total Income</h3>
+          <div class="flashcard-icon">💰</div>
+        </div>
+        <div class="flashcard-content">
+          <div class="flashcard-value">{{ formatCurrency(incomeStats?.totalAmount || 0) }}</div>
+          <div class="flashcard-label">{{ incomeStats?.incomeCount || 0 }} transactions</div>
+          <div class="flashcard-stats">
+            <div class="flashcard-trend trend-up">
+              <i class="icon">↗</i>
+              <span>+12%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 75%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard">
+        <div class="flashcard-header">
+          <h3 class="flashcard-title">Total Expenses</h3>
+          <div class="flashcard-icon">💸</div>
+        </div>
+        <div class="flashcard-content">
+          <div class="flashcard-value">{{ formatCurrency(expenseStats?.totalAmount || 0) }}</div>
+          <div class="flashcard-label">{{ expenseStats?.expenseCount || 0 }} transactions</div>
+          <div class="flashcard-stats">
+            <div class="flashcard-trend trend-up">
+              <i class="icon">↗</i>
+              <span>+8%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 60%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard">
+        <div class="flashcard-header">
+          <h3 class="flashcard-title">Net Balance</h3>
+          <div class="flashcard-icon">{{ getTotalBalance() >= 0 ? '📈' : '📉' }}</div>
+        </div>
+        <div class="flashcard-content">
+          <div class="flashcard-value">{{ formatCurrency(getTotalBalance()) }}</div>
+          <div class="flashcard-label">This month</div>
+          <div class="flashcard-stats">
+            <div class="flashcard-trend" [class.trend-up]="getTotalBalance() >= 0" [class.trend-down]="getTotalBalance() < 0">
+              <i class="icon">{{ getTotalBalance() >= 0 ? '↗' : '↘' }}</i>
+              <span>{{ getTotalBalance() >= 0 ? '+5%' : '-3%' }}</span>
+            </div>
+            <div class="status-indicator" [class.positive]="getTotalBalance() >= 0" [class.negative]="getTotalBalance() < 0">
+              {{ getTotalBalance() >= 0 ? 'Healthy' : 'Attention Needed' }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="main-content-grid">
+      <!-- Recent Transactions -->
+      <div class="transactions-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h2>Recent Transactions</h2>
+            <p>Your latest financial activity</p>
+          </div>
+          <div class="section-actions">
+            <a routerLink="/expenses" class="btn btn-outline btn-sm">
+              <span>View All Expenses</span>
+              <i class="icon">→</i>
+            </a>
+            <a routerLink="/incomes" class="btn btn-outline btn-sm">
+              <span>View All Incomes</span>
+              <i class="icon">→</i>
+            </a>
+          </div>
+        </div>
+
+        <div class="transactions-grid">
+          <!-- Recent Expenses -->
+          <div class="flashcard">
+            <div class="flashcard-header">
+              <h3 class="flashcard-title">Recent Expenses</h3>
+              <div class="flashcard-icon">💸</div>
+            </div>
+            <div class="flashcard-content">
+              <div *ngFor="let expense of recentExpenses" class="transaction-item">
+                <div class="transaction-info">
+                  <h4>{{ expense.description }}</h4>
+                  <p>{{ expense.category?.name || 'Uncategorized' }} • {{ formatDate(expense.date) }}</p>
+                </div>
+                <div class="transaction-amount">
+                  <span class="amount">-{{ formatCurrency(expense.amount) }}</span>
+                </div>
+              </div>
+              <div *ngIf="recentExpenses.length === 0" class="empty-state">
+                <div class="empty-icon">💸</div>
+                <h4>No expenses recorded yet</h4>
+                <p>Start tracking your spending to see insights here</p>
+                <a routerLink="/expenses/add" class="btn btn-outline">Add Your First Expense</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Incomes -->
+          <div class="flashcard">
+            <div class="flashcard-header">
+              <h3 class="flashcard-title">Recent Incomes</h3>
+              <div class="flashcard-icon">💰</div>
+            </div>
+            <div class="flashcard-content">
+              <div *ngFor="let income of recentIncomes" class="transaction-item">
+                <div class="transaction-info">
+                  <h4>{{ income.description }}</h4>
+                  <p>{{ income.source }} • {{ formatDate(income.date) }}</p>
+                </div>
+                <div class="transaction-amount">
+                  <span class="amount">+{{ formatCurrency(income.amount) }}</span>
+                </div>
+              </div>
+              <div *ngIf="recentIncomes.length === 0" class="empty-state">
+                <div class="empty-icon">💰</div>
+                <h4>No incomes recorded yet</h4>
+                <p>Add your income sources to track your earnings</p>
+                <a routerLink="/incomes/add" class="btn btn-outline">Add Your First Income</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions & Insights -->
+      <div class="sidebar-content">
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <div class="flashcard">
+            <div class="flashcard-header">
+              <h3 class="flashcard-title">Quick Actions</h3>
+              <div class="flashcard-icon">⚡</div>
+            </div>
+            <div class="flashcard-content">
+              <div class="actions-list">
+                <a routerLink="/expenses/add" class="action-item">
+                  <div class="action-icon">💸</div>
+                  <div class="action-text">
+                    <h4>Add Expense</h4>
+                    <p>Record a new expense</p>
+                  </div>
+                  <div class="action-arrow">→</div>
+                </a>
+                <a routerLink="/incomes/add" class="action-item">
+                  <div class="action-icon">💰</div>
+                  <div class="action-text">
+                    <h4>Add Income</h4>
+                    <p>Record a new income</p>
+                  </div>
+                  <div class="action-arrow">→</div>
+                </a>
+                <a routerLink="/reports" class="action-item">
+                  <div class="action-icon">📊</div>
+                  <div class="action-text">
+                    <h4>View Reports</h4>
+                    <p>Analyze your spending</p>
+                  </div>
+                  <div class="action-arrow">→</div>
+                </a>
+                <a routerLink="/budget" class="action-item">
+                  <div class="action-icon">🎯</div>
+                  <div class="action-text">
+                    <h4>Set Budget</h4>
+                    <p>Manage your budgets</p>
+                  </div>
+                  <div class="action-arrow">→</div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial Insights -->
+        <div class="insights-section">
+          <div class="flashcard">
+            <div class="flashcard-header">
+              <h3 class="flashcard-title">Financial Insights</h3>
+              <div class="flashcard-icon">💡</div>
+            </div>
+            <div class="flashcard-content">
+              <div class="insights-list">
+                <div class="insight-item">
+                  <div class="insight-icon">⚠️</div>
+                  <div class="insight-content">
+                    <h4>Spending Alert</h4>
+                    <p>You're spending 15% more on dining this month</p>
+                  </div>
+                </div>
+                <div class="insight-item">
+                  <div class="insight-icon">🎯</div>
+                  <div class="insight-content">
+                    <h4>Budget Goal</h4>
+                    <p>You're 80% through your monthly budget</p>
+                  </div>
+                </div>
+                <div class="insight-item">
+                  <div class="insight-icon">📈</div>
+                  <div class="insight-content">
+                    <h4>Savings Opportunity</h4>
+                    <p>Consider reducing entertainment expenses</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,248 @@
+<div class="auth-container">
+  <!-- Background Elements -->
+  <div class="auth-background">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+    </div>
+  </div>
+
+  <div class="auth-content">
+    <div class="auth-card animate-slide-up">
+      <!-- Header Section -->
+      <div class="auth-header">
+        <div class="logo-section">
+          <div class="logo-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="12" fill="url(#gradient)"/>
+              <path d="M12 16h16v2H12v-2zm0 4h16v2H12v-2zm0 4h12v2H12v-2z" fill="white"/>
+              <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:var(--primary-500)"/>
+                  <stop offset="100%" style="stop-color:var(--primary-700)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1 class="auth-title">Join ExpenseMate</h1>
+          <p class="auth-subtitle">Create your account and start your journey to financial freedom</p>
+        </div>
+      </div>
+
+      <!-- Form Section -->
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name" class="form-label">
+              <i class="icon">👤</i>
+              Full Name
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="name"
+                formControlName="name"
+                class="form-input"
+                [class.error]="getFieldError('name')"
+                placeholder="Enter your full name"
+                autocomplete="name"
+              />
+              <div class="input-icon">
+                <i class="icon">✏️</i>
+              </div>
+            </div>
+            <div class="error-message" *ngIf="getFieldError('name')">
+              <i class="icon">⚠️</i>
+              {{ getFieldError('name') }}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <i class="icon">📧</i>
+            Email Address
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-input"
+              [class.error]="getFieldError('email')"
+              placeholder="Enter your email address"
+              autocomplete="email"
+            />
+            <div class="input-icon">
+              <i class="icon">✉️</i>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="getFieldError('email')">
+            <i class="icon">⚠️</i>
+            {{ getFieldError('email') }}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password" class="form-label">
+              <i class="icon">🔒</i>
+              Password
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="password"
+                formControlName="password"
+                class="form-input"
+                [class.error]="getFieldError('password')"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+              />
+              <div class="input-icon">
+                <i class="icon">🔐</i>
+              </div>
+            </div>
+            <div class="error-message" *ngIf="getFieldError('password')">
+              <i class="icon">⚠️</i>
+              {{ getFieldError('password') }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">
+              <i class="icon">🔒</i>
+              Confirm Password
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="confirmPassword"
+                formControlName="confirmPassword"
+                class="form-input"
+                [class.error]="getFieldError('confirmPassword')"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+              />
+              <div class="input-icon">
+                <i class="icon">🔐</i>
+              </div>
+            </div>
+            <div class="error-message" *ngIf="getFieldError('confirmPassword')">
+              <i class="icon">⚠️</i>
+              {{ getFieldError('confirmPassword') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Password Strength Indicator -->
+        <div class="password-strength" *ngIf="registerForm.get('password')?.value">
+          <div class="strength-label">Password Strength:</div>
+          <div class="strength-bar">
+            <div class="strength-fill" [class]="getPasswordStrengthClass()" [style.width.%]="getPasswordStrength()"></div>
+          </div>
+          <div class="strength-text">{{ getPasswordStrengthText() }}</div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="form-options">
+          <label class="checkbox-wrapper">
+            <input type="checkbox" class="checkbox-input" required>
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">
+              I agree to the 
+              <a href="#" class="terms-link">Terms of Service</a> 
+              and 
+              <a href="#" class="terms-link">Privacy Policy</a>
+            </span>
+          </label>
+        </div>
+
+        <div class="error-banner" *ngIf="errorMessage">
+          <div class="error-content">
+            <i class="icon">⚠️</i>
+            <span>{{ errorMessage }}</span>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-large"
+          [disabled]="registerForm.invalid || isLoading"
+        >
+          <span *ngIf="isLoading" class="btn-spinner animate-spin"></span>
+          <span *ngIf="!isLoading" class="btn-icon">🚀</span>
+          {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="divider">
+        <span class="divider-text">or</span>
+      </div>
+
+      <!-- Social Login -->
+      <div class="social-login">
+        <button class="btn btn-social btn-google">
+          <i class="icon">🔍</i>
+          Continue with Google
+        </button>
+        <button class="btn btn-social btn-microsoft">
+          <i class="icon">🪟</i>
+          Continue with Microsoft
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <div class="auth-footer">
+        <p class="footer-text">
+          Already have an account?
+          <a routerLink="/login" class="login-link">
+            Sign in here
+            <i class="icon">→</i>
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Side Panel -->
+    <div class="auth-side-panel">
+      <div class="side-content">
+        <h2 class="side-title">Why Choose ExpenseMate?</h2>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon">📊</div>
+            <div class="feature-content">
+              <h3>Smart Insights</h3>
+              <p>Get personalized insights into your spending habits</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-content">
+              <h3>Goal Setting</h3>
+              <p>Set and achieve your financial goals with ease</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-content">
+              <h3>Bank-Level Security</h3>
+              <p>Your data is encrypted and protected at all times</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📱</div>
+            <div class="feature-content">
+              <h3>Cross-Platform</h3>
+              <p>Access your data anywhere, anytime, on any device</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

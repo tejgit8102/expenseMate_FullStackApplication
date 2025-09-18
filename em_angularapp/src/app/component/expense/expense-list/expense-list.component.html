@@ -1,0 +1,136 @@
+<div class="expense-list-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <h1>Expenses</h1>
+      <p>Track and manage your expenses</p>
+    </div>
+    <div class="header-actions">
+      <a routerLink="/expenses/add" class="btn btn-primary">
+        <i class="icon">+</i>
+        Add Expense
+      </a>
+    </div>
+  </div>
+
+  <!-- Summary Card -->
+  <div class="summary-card">
+    <div class="summary-item">
+      <h3>Total Expenses</h3>
+      <p class="amount">{{ formatCurrency(totalAmount) }}</p>
+    </div>
+    <div class="summary-item">
+      <h3>Total Transactions</h3>
+      <p class="count">{{ totalElements }}</p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-section">
+    <div class="filter-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="useDateFilter" (change)="clearFilters()">
+        Filter by Date Range
+      </label>
+      <div *ngIf="useDateFilter" class="date-inputs">
+        <input type="date" [(ngModel)]="startDate" placeholder="Start Date">
+        <input type="date" [(ngModel)]="endDate" placeholder="End Date">
+        <button (click)="applyDateFilter()" class="btn btn-sm">Apply</button>
+      </div>
+    </div>
+    
+    <div class="filter-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="useCategoryFilter" (change)="clearFilters()">
+        Filter by Category
+      </label>
+      <div *ngIf="useCategoryFilter" class="category-input">
+        <input type="number" [(ngModel)]="categoryId" placeholder="Category ID">
+        <button (click)="applyCategoryFilter()" class="btn btn-sm">Apply</button>
+      </div>
+    </div>
+    
+    <button (click)="clearFilters()" class="btn btn-outline btn-sm">Clear Filters</button>
+  </div>
+
+  <!-- Sorting -->
+  <div class="sorting-section">
+    <label>Sort by:</label>
+    <select [(ngModel)]="sortBy" (change)="onSortChange(sortBy)">
+      <option value="date">Date</option>
+      <option value="amount">Amount</option>
+      <option value="description">Description</option>
+    </select>
+    <button (click)="onSortChange(sortBy)" class="btn btn-sm">
+      {{ sortDir === 'asc' ? '↑' : '↓' }}
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading expenses...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <div class="error-message">
+      <i class="icon">⚠️</i>
+      <p>{{ errorMessage }}</p>
+      <button (click)="loadExpenses()" class="btn btn-outline">Try Again</button>
+    </div>
+  </div>
+
+  <!-- Expenses List -->
+  <div *ngIf="!isLoading && !errorMessage" class="expenses-content">
+    <div *ngIf="expenses.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <i class="icon">💸</i>
+      </div>
+      <h3>No expenses yet</h3>
+      <p>Start tracking your expenses by adding your first one</p>
+      <a routerLink="/expenses/add" class="btn btn-primary">Add Your First Expense</a>
+    </div>
+
+    <div *ngIf="expenses.length > 0" class="expenses-list">
+      <div *ngFor="let expense of expenses" class="expense-item">
+        <div class="expense-info">
+          <div class="expense-main">
+            <h4>{{ expense.description }}</h4>
+                    <p class="expense-category">{{ expense.category?.name || expense.categoryName || 'Uncategorized' }}</p>
+          </div>
+          <div class="expense-meta">
+            <span class="expense-date">{{ formatDate(expense.date) }}</span>
+          </div>
+        </div>
+        <div class="expense-amount">
+          <span class="amount">{{ formatCurrency(expense.amount) }}</span>
+        </div>
+        <div class="expense-actions">
+          <a [routerLink]="['/expenses', expense.id]" class="action-btn view-btn">
+            <i class="icon">👁️</i>
+          </a>
+          <a [routerLink]="['/expenses', expense.id, 'edit']" class="action-btn edit-btn">
+            <i class="icon">✏️</i>
+          </a>
+          <button (click)="deleteExpense(expense.id!)" class="action-btn delete-btn">
+            <i class="icon">🗑️</i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <app-pagination
+      *ngIf="paginationData && totalPages > 1"
+      [currentPage]="currentPage"
+      [totalPages]="totalPages"
+      [totalElements]="totalElements"
+      [pageSize]="pageSize"
+      [hasNext]="hasNext"
+      [hasPrevious]="hasPrevious"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)">
+    </app-pagination>
+  </div>
+</div>

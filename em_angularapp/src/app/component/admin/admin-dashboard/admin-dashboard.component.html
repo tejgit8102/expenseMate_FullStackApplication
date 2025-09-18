@@ -1,0 +1,308 @@
+<div class="admin-dashboard-container">
+  <!-- Background Elements -->
+  <div class="admin-background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="gradient-orb orb-4"></div>
+  </div>
+
+  <!-- Header -->
+  <div class="admin-header animate-slide-down">
+    <div class="header-content">
+      <div class="header-text">
+        <div class="header-icon">
+          <i class="icon">👑</i>
+        </div>
+        <div class="header-info">
+          <h1 class="page-title">Admin Dashboard</h1>
+          <p class="page-subtitle">Manage and monitor your ExpenseMate application</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button (click)="refreshData()" class="btn btn-secondary btn-floating">
+          <i class="icon">🔄</i>
+          <span>Refresh</span>
+        </button>
+        <button (click)="exportAdminReport()" class="btn btn-primary btn-floating">
+          <i class="icon">📊</i>
+          <span>Export Report</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="quick-stats animate-fade-in">
+    <div class="stat-card total-users-card" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">👥</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>Total Users</h3>
+          <div class="trend-indicator positive">
+            <i class="icon">↗</i>
+            <span>+12%</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ totalUsers }}</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">Registered users</span>
+          <div class="progress-mini">
+            <div class="progress-fill" style="width: 85%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card active-users-card" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">🟢</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>Active Users</h3>
+          <div class="trend-indicator positive">
+            <i class="icon">↗</i>
+            <span>+8%</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ activeUsers }}</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">Last 30 days</span>
+          <div class="progress-mini">
+            <div class="progress-fill" style="width: 70%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card total-transactions-card" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">💳</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>Transactions</h3>
+          <div class="trend-indicator positive">
+            <i class="icon">↗</i>
+            <span>+25%</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ totalTransactions }}</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">All time</span>
+          <div class="progress-mini">
+            <div class="progress-fill" style="width: 90%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card system-health-card" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">⚡</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>System Health</h3>
+          <div class="trend-indicator positive">
+            <i class="icon">✓</i>
+            <span>99.9%</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ systemUptime }}%</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">Uptime</span>
+          <div class="health-indicator">
+            <div class="indicator-dot positive"></div>
+            <span>Healthy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="main-content">
+    <!-- Left Column -->
+    <div class="left-column">
+      <!-- Recent Activity -->
+      <div class="activity-card animate-slide-up">
+        <div class="card-header">
+          <h3>Recent Activity</h3>
+          <button (click)="viewAllActivity()" class="btn btn-outline btn-sm">
+            <i class="icon">👁️</i>
+            View All
+          </button>
+        </div>
+        <div class="activity-list">
+          <div *ngFor="let activity of recentActivity; let i = index" class="activity-item" [@slideInUp]="i * 0.1">
+            <div class="activity-icon">
+              <i class="icon">{{ getActivityIcon(activity.type) }}</i>
+            </div>
+            <div class="activity-content">
+              <div class="activity-title">{{ activity.title }}</div>
+              <div class="activity-description">{{ activity.description }}</div>
+              <div class="activity-time">{{ formatTime(activity.timestamp) }}</div>
+            </div>
+            <div class="activity-status">
+              <span class="status-badge" [class]="getStatusClass(activity.status)">
+                {{ activity.status }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Alerts -->
+      <div class="alerts-card animate-slide-up">
+        <div class="card-header">
+          <h3>System Alerts</h3>
+          <button (click)="dismissAllAlerts()" class="btn btn-outline btn-sm">
+            <i class="icon">✕</i>
+            Dismiss All
+          </button>
+        </div>
+        <div class="alerts-list">
+          <div *ngFor="let alert of systemAlerts; let i = index" class="alert-item" [@slideInUp]="i * 0.1">
+            <div class="alert-icon" [class]="getAlertTypeClass(alert.type)">
+              <i class="icon">{{ getAlertIcon(alert.type) }}</i>
+            </div>
+            <div class="alert-content">
+              <div class="alert-title">{{ alert.title }}</div>
+              <div class="alert-message">{{ alert.message }}</div>
+              <div class="alert-time">{{ formatTime(alert.timestamp) }}</div>
+            </div>
+            <div class="alert-actions">
+              <button (click)="dismissAlert(alert.id)" class="btn btn-sm btn-outline">
+                <i class="icon">✕</i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-column">
+      <!-- Quick Actions -->
+      <div class="actions-card animate-slide-up">
+        <div class="card-header">
+          <h3>Quick Actions</h3>
+        </div>
+        <div class="actions-grid">
+          <button routerLink="/admin/users" class="action-btn user-management">
+            <div class="action-icon">
+              <i class="icon">👥</i>
+            </div>
+            <div class="action-content">
+              <h4>User Management</h4>
+              <p>Manage user accounts and permissions</p>
+            </div>
+            <div class="action-arrow">
+              <i class="icon">→</i>
+            </div>
+          </button>
+
+          <button routerLink="/admin/categories" class="action-btn category-management">
+            <div class="action-icon">
+              <i class="icon">📂</i>
+            </div>
+            <div class="action-content">
+              <h4>Category Management</h4>
+              <p>Organize expense and income categories</p>
+            </div>
+            <div class="action-arrow">
+              <i class="icon">→</i>
+            </div>
+          </button>
+
+          <button routerLink="/admin/transactions" class="action-btn transaction-management">
+            <div class="action-icon">
+              <i class="icon">💳</i>
+            </div>
+            <div class="action-content">
+              <h4>Transaction Management</h4>
+              <p>Monitor and manage all transactions</p>
+            </div>
+            <div class="action-arrow">
+              <i class="icon">→</i>
+            </div>
+          </button>
+
+          <button routerLink="/admin/settings" class="action-btn system-settings">
+            <div class="action-icon">
+              <i class="icon">⚙️</i>
+            </div>
+            <div class="action-content">
+              <h4>System Settings</h4>
+              <p>Configure application settings</p>
+            </div>
+            <div class="action-arrow">
+              <i class="icon">→</i>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- System Performance -->
+      <div class="performance-card animate-slide-up">
+        <div class="card-header">
+          <h3>System Performance</h3>
+          <button (click)="refreshPerformance()" class="btn btn-outline btn-sm">
+            <i class="icon">🔄</i>
+            Refresh
+          </button>
+        </div>
+        <div class="performance-metrics">
+          <div class="metric-item">
+            <div class="metric-label">CPU Usage</div>
+            <div class="metric-bar">
+              <div class="metric-fill" [style.width.%]="cpuUsage"></div>
+            </div>
+            <div class="metric-value">{{ cpuUsage }}%</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Memory Usage</div>
+            <div class="metric-bar">
+              <div class="metric-fill" [style.width.%]="memoryUsage"></div>
+            </div>
+            <div class="metric-value">{{ memoryUsage }}%</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Disk Usage</div>
+            <div class="metric-bar">
+              <div class="metric-fill" [style.width.%]="diskUsage"></div>
+            </div>
+            <div class="metric-value">{{ diskUsage }}%</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Network I/O</div>
+            <div class="metric-bar">
+              <div class="metric-fill" [style.width.%]="networkUsage"></div>
+            </div>
+            <div class="metric-value">{{ networkUsage }}%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

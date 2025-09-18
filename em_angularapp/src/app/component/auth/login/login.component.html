@@ -1,0 +1,174 @@
+<div class="auth-container">
+  <!-- Background Elements -->
+  <div class="auth-background">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+  </div>
+
+  <div class="auth-content">
+    <div class="auth-card animate-slide-up">
+      <!-- Header Section -->
+      <div class="auth-header">
+        <div class="logo-section">
+          <div class="logo-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="12" fill="url(#gradient)"/>
+              <path d="M12 16h16v2H12v-2zm0 4h16v2H12v-2zm0 4h12v2H12v-2z" fill="white"/>
+              <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:var(--primary-500)"/>
+                  <stop offset="100%" style="stop-color:var(--primary-700)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1 class="auth-title">Welcome Back</h1>
+          <p class="auth-subtitle">Sign in to your ExpenseMate account and take control of your finances</p>
+        </div>
+      </div>
+
+      <!-- Form Section -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <i class="icon">📧</i>
+            Email Address
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-input"
+              [class.error]="getFieldError('email')"
+              placeholder="Enter your email address"
+              autocomplete="email"
+            />
+            <div class="input-icon">
+              <i class="icon">✉️</i>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="getFieldError('email')">
+            <i class="icon">⚠️</i>
+            {{ getFieldError('email') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <i class="icon">🔒</i>
+            Password
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password"
+              formControlName="password"
+              class="form-input"
+              [class.error]="getFieldError('password')"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+            <div class="input-icon">
+              <i class="icon">🔐</i>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="getFieldError('password')">
+            <i class="icon">⚠️</i>
+            {{ getFieldError('password') }}
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-wrapper">
+            <input type="checkbox" class="checkbox-input">
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">Remember me</span>
+          </label>
+          <a routerLink="/forgot-password" class="forgot-link">
+            Forgot password?
+          </a>
+        </div>
+
+        <div class="error-banner" *ngIf="errorMessage">
+          <div class="error-content">
+            <i class="icon">⚠️</i>
+            <span>{{ errorMessage }}</span>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-large"
+          [disabled]="loginForm.invalid || isLoading"
+        >
+          <span *ngIf="isLoading" class="btn-spinner animate-spin"></span>
+          <span *ngIf="!isLoading" class="btn-icon">🚀</span>
+          {{ isLoading ? 'Signing In...' : 'Sign In' }}
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="divider">
+        <span class="divider-text">or</span>
+      </div>
+
+      <!-- Social Login -->
+      <div class="social-login">
+        <button class="btn btn-social btn-google">
+          <i class="icon">🔍</i>
+          Continue with Google
+        </button>
+        <button class="btn btn-social btn-microsoft">
+          <i class="icon">🪟</i>
+          Continue with Microsoft
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <div class="auth-footer">
+        <p class="footer-text">
+          Don't have an account?
+          <a routerLink="/register" class="register-link">
+            Create one now
+            <i class="icon">→</i>
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Side Panel -->
+    <div class="auth-side-panel">
+      <div class="side-content">
+        <h2 class="side-title">Take Control of Your Finances</h2>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon">📊</div>
+            <div class="feature-content">
+              <h3>Smart Analytics</h3>
+              <p>Get insights into your spending patterns</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-content">
+              <h3>Budget Tracking</h3>
+              <p>Set and monitor your financial goals</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-content">
+              <h3>Secure & Private</h3>
+              <p>Your data is protected with bank-level security</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

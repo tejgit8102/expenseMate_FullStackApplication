@@ -1,0 +1,324 @@
+<div class="income-add-container">
+  <!-- Background Elements -->
+  <div class="form-background">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+  </div>
+
+  <div class="form-content">
+    <div class="form-card animate-slide-up">
+      <!-- Header Section -->
+      <div class="form-header">
+        <div class="header-content">
+          <div class="form-icon">
+            <i class="icon">💰</i>
+          </div>
+          <div class="header-text">
+            <h1 class="form-title">Add New Income</h1>
+            <p class="form-subtitle">Record a new income to track your earnings and financial growth</p>
+          </div>
+        </div>
+        <div class="progress-indicator">
+          <div class="progress-step active">
+            <div class="step-number">1</div>
+            <span>Details</span>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step">
+            <div class="step-number">2</div>
+            <span>Review</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Section -->
+      <form [formGroup]="incomeForm" (ngSubmit)="onSubmit()" class="income-form">
+        <div class="form-sections">
+          <!-- Amount & Date Section -->
+          <div class="form-section">
+            <div class="section-header">
+              <h3>Income Details</h3>
+              <p>Basic information about your income</p>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group amount-group">
+                <label for="amount" class="form-label">
+                  <i class="icon">💰</i>
+                  Amount *
+                </label>
+                <div class="amount-input-wrapper">
+                  <div class="currency-symbol">$</div>
+                  <input
+                    type="number"
+                    id="amount"
+                    formControlName="amount"
+                    class="form-input amount-input"
+                    [class.error]="getFieldError('amount')"
+                    placeholder="0.00"
+                    step="0.01"
+                    min="0.01"
+                    (input)="onAmountChange($event)"
+                  />
+                  <div class="amount-suggestions" *ngIf="amountSuggestions.length > 0">
+                    <button 
+                      *ngFor="let suggestion of amountSuggestions" 
+                      type="button"
+                      class="suggestion-chip"
+                      (click)="selectAmount(suggestion)"
+                    >
+                      ${{ suggestion }}
+                    </button>
+                  </div>
+                </div>
+                <div class="error-message" *ngIf="getFieldError('amount')">
+                  <i class="icon">⚠️</i>
+                  {{ getFieldError('amount') }}
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="date" class="form-label">
+                  <i class="icon">📅</i>
+                  Date *
+                </label>
+                <div class="date-input-wrapper">
+                  <input
+                    type="date"
+                    id="date"
+                    formControlName="date"
+                    class="form-input"
+                    [class.error]="getFieldError('date')"
+                  />
+                  <div class="date-helper">
+                    <button type="button" class="date-quick-btn" (click)="setToday()">Today</button>
+                    <button type="button" class="date-quick-btn" (click)="setYesterday()">Yesterday</button>
+                  </div>
+                </div>
+                <div class="error-message" *ngIf="getFieldError('date')">
+                  <i class="icon">⚠️</i>
+                  {{ getFieldError('date') }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description Section -->
+          <div class="form-section">
+            <div class="form-group">
+              <label for="description" class="form-label">
+                <i class="icon">📝</i>
+                Description *
+              </label>
+              <div class="description-input-wrapper">
+                <input
+                  type="text"
+                  id="description"
+                  formControlName="description"
+                  class="form-input"
+                  [class.error]="getFieldError('description')"
+                  placeholder="What is this income for? (e.g., Monthly Salary, Freelance Project)"
+                  (input)="onDescriptionChange($event)"
+                />
+                <div class="description-suggestions" *ngIf="descriptionSuggestions.length > 0">
+                  <button 
+                    *ngFor="let suggestion of descriptionSuggestions" 
+                    type="button"
+                    class="suggestion-chip"
+                    (click)="selectDescription(suggestion)"
+                  >
+                    {{ suggestion }}
+                  </button>
+                </div>
+              </div>
+              <div class="error-message" *ngIf="getFieldError('description')">
+                <i class="icon">⚠️</i>
+                {{ getFieldError('description') }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Source Section -->
+          <div class="form-section">
+            <div class="form-group">
+              <label for="source" class="form-label">
+                <i class="icon">🏢</i>
+                Income Source *
+              </label>
+              <div class="source-input-wrapper">
+                <select
+                  id="source"
+                  formControlName="source"
+                  class="form-select"
+                  [class.error]="getFieldError('source')"
+                >
+                  <option value="">Select income source</option>
+                  <option value="salary">Salary</option>
+                  <option value="freelance">Freelance</option>
+                  <option value="investment">Investment</option>
+                  <option value="business">Business</option>
+                  <option value="rental">Rental Income</option>
+                  <option value="bonus">Bonus</option>
+                  <option value="other">Other</option>
+                </select>
+                <div class="source-preview" *ngIf="selectedSource">
+                  <div class="source-icon">{{ getSourceIcon(selectedSource) }}</div>
+                  <span>{{ getSourceLabel(selectedSource) }}</span>
+                </div>
+              </div>
+              <div class="error-message" *ngIf="getFieldError('source')">
+                <i class="icon">⚠️</i>
+                {{ getFieldError('source') }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Options -->
+          <div class="form-section">
+            <div class="section-header">
+              <h3>Additional Information</h3>
+              <p>Optional details to help with tracking</p>
+            </div>
+            
+            <div class="form-group">
+              <label for="notes" class="form-label">
+                <i class="icon">📄</i>
+                Notes
+              </label>
+              <textarea
+                id="notes"
+                formControlName="notes"
+                class="form-textarea"
+                placeholder="Any additional notes about this income..."
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="frequency" class="form-label">
+                  <i class="icon">🔄</i>
+                  Frequency
+                </label>
+                <select
+                  id="frequency"
+                  formControlName="frequency"
+                  class="form-select"
+                >
+                  <option value="">Select frequency</option>
+                  <option value="one-time">One-time</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="bi-weekly">Bi-weekly</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="yearly">Yearly</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="taxable" class="form-label">
+                  <i class="icon">📊</i>
+                  Tax Status
+                </label>
+                <select
+                  id="taxable"
+                  formControlName="taxable"
+                  class="form-select"
+                >
+                  <option value="true">Taxable</option>
+                  <option value="false">Non-taxable</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error Banner -->
+        <div class="error-banner" *ngIf="errorMessage">
+          <div class="error-content">
+            <i class="icon">⚠️</i>
+            <span>{{ errorMessage }}</span>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn btn-secondary btn-large"
+            (click)="onCancel()"
+            [disabled]="isLoading"
+          >
+            <i class="icon">←</i>
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn btn-primary btn-large"
+            [disabled]="incomeForm.invalid || isLoading"
+          >
+            <span *ngIf="isLoading" class="btn-spinner animate-spin"></span>
+            <span *ngIf="!isLoading" class="btn-icon">💰</span>
+            {{ isLoading ? 'Adding Income...' : 'Add Income' }}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Quick Add Sidebar -->
+    <div class="quick-add-sidebar">
+      <div class="sidebar-content">
+        <h3>Quick Add</h3>
+        <p>Common income amounts</p>
+        <div class="quick-amounts">
+          <button 
+            *ngFor="let amount of quickAmounts" 
+            type="button"
+            class="quick-amount-btn"
+            (click)="setQuickAmount(amount)"
+          >
+            ${{ amount }}
+          </button>
+        </div>
+        
+        <div class="recent-incomes" *ngIf="recentIncomes.length > 0">
+          <h4>Recent Incomes</h4>
+          <div class="recent-list">
+            <button 
+              *ngFor="let income of recentIncomes" 
+              type="button"
+              class="recent-item"
+              (click)="duplicateIncome(income)"
+            >
+              <div class="recent-icon">{{ getSourceIcon(income.source) }}</div>
+              <div class="recent-info">
+                <span class="recent-desc">{{ income.description }}</span>
+                <span class="recent-amount">${{ income.amount }}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Income Tips -->
+        <div class="income-tips">
+          <h4>💡 Income Tips</h4>
+          <div class="tip-item">
+            <i class="icon">📈</i>
+            <span>Track all income sources for better financial planning</span>
+          </div>
+          <div class="tip-item">
+            <i class="icon">🔄</i>
+            <span>Set up recurring income for automatic tracking</span>
+          </div>
+          <div class="tip-item">
+            <i class="icon">📊</i>
+            <span>Categorize by source to analyze earning patterns</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

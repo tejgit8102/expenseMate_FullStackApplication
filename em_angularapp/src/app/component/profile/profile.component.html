@@ -1,0 +1,294 @@
+<div class="profile-container">
+  <!-- Background Elements -->
+  <div class="profile-background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <div class="profile-header animate-slide-down">
+    <div class="header-content">
+      <div class="header-text">
+        <div class="header-icon">
+          <i class="icon">👤</i>
+        </div>
+        <div class="header-info">
+          <h1 class="page-title">Profile Settings</h1>
+          <p class="page-subtitle">Manage your account and preferences</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button (click)="saveProfile()" class="btn btn-primary btn-floating" [disabled]="profileForm.invalid">
+          <i class="icon">💾</i>
+          <span>Save Changes</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Content -->
+  <div class="profile-content">
+    <!-- Left Column - Profile Info -->
+    <div class="left-column">
+      <!-- Profile Card -->
+      <div class="profile-card animate-slide-up">
+        <div class="profile-avatar-section">
+          <div class="avatar-container">
+            <div class="profile-avatar">
+              <img *ngIf="profileImage" [src]="profileImage" alt="Profile" class="avatar-image">
+              <div *ngIf="!profileImage" class="avatar-placeholder">
+                {{ getUserInitials() }}
+              </div>
+            </div>
+            <button (click)="changeProfileImage()" class="avatar-edit-btn">
+              <i class="icon">📷</i>
+            </button>
+          </div>
+          <div class="profile-info">
+            <h2 class="profile-name">{{ currentUser?.name || 'User Name' }}</h2>
+            <p class="profile-email">{{ currentUser?.email || 'user@example.com' }}</p>
+            <div class="profile-stats">
+              <div class="stat-item">
+                <span class="stat-value">{{ memberSince }}</span>
+                <span class="stat-label">Member Since</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">{{ totalTransactions }}</span>
+                <span class="stat-label">Transactions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Settings -->
+      <div class="settings-card animate-slide-up">
+        <div class="card-header">
+          <h3>Account Settings</h3>
+        </div>
+        <form [formGroup]="profileForm" class="settings-form">
+          <div class="form-section">
+            <h4>Personal Information</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" class="form-label">
+                  <i class="icon">👤</i>
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  formControlName="name"
+                  class="form-input"
+                  [class.error]="getFieldError('name')"
+                  placeholder="Enter your full name"
+                />
+                <div class="error-message" *ngIf="getFieldError('name')">
+                  <i class="icon">⚠️</i>
+                  {{ getFieldError('name') }}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email" class="form-label">
+                  <i class="icon">📧</i>
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  formControlName="email"
+                  class="form-input"
+                  [class.error]="getFieldError('email')"
+                  placeholder="Enter your email address"
+                />
+                <div class="error-message" *ngIf="getFieldError('email')">
+                  <i class="icon">⚠️</i>
+                  {{ getFieldError('email') }}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone" class="form-label">
+                  <i class="icon">📱</i>
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  formControlName="phone"
+                  class="form-input"
+                  [class.error]="getFieldError('phone')"
+                  placeholder="Enter your phone number"
+                />
+                <div class="error-message" *ngIf="getFieldError('phone')">
+                  <i class="icon">⚠️</i>
+                  {{ getFieldError('phone') }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4>Preferences</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="currency" class="form-label">
+                  <i class="icon">💰</i>
+                  Default Currency
+                </label>
+                <select
+                  id="currency"
+                  formControlName="currency"
+                  class="form-select"
+                >
+                  <option value="USD">USD - US Dollar</option>
+                  <option value="EUR">EUR - Euro</option>
+                  <option value="GBP">GBP - British Pound</option>
+                  <option value="JPY">JPY - Japanese Yen</option>
+                  <option value="CAD">CAD - Canadian Dollar</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="timezone" class="form-label">
+                  <i class="icon">🌍</i>
+                  Timezone
+                </label>
+                <select
+                  id="timezone"
+                  formControlName="timezone"
+                  class="form-select"
+                >
+                  <option value="UTC">UTC</option>
+                  <option value="America/New_York">Eastern Time</option>
+                  <option value="America/Chicago">Central Time</option>
+                  <option value="America/Denver">Mountain Time</option>
+                  <option value="America/Los_Angeles">Pacific Time</option>
+                  <option value="Europe/London">London</option>
+                  <option value="Europe/Paris">Paris</option>
+                  <option value="Asia/Tokyo">Tokyo</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4>Notifications</h4>
+            <div class="notification-settings">
+              <div class="notification-item">
+                <div class="notification-info">
+                  <h5>Email Notifications</h5>
+                  <p>Receive updates via email</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" formControlName="emailNotifications">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="notification-item">
+                <div class="notification-info">
+                  <h5>Budget Alerts</h5>
+                  <p>Get notified when approaching budget limits</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" formControlName="budgetAlerts">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Column - Additional Info -->
+    <div class="right-column">
+      <!-- Security Settings -->
+      <div class="security-card animate-slide-up">
+        <div class="card-header">
+          <h3>Security</h3>
+        </div>
+        <div class="security-options">
+          <button (click)="changePassword()" class="security-btn">
+            <div class="security-icon">
+              <i class="icon">🔒</i>
+            </div>
+            <div class="security-content">
+              <h4>Change Password</h4>
+              <p>Update your account password</p>
+            </div>
+            <div class="security-arrow">
+              <i class="icon">→</i>
+            </div>
+          </button>
+
+          <button (click)="enableTwoFactor()" class="security-btn">
+            <div class="security-icon">
+              <i class="icon">🛡️</i>
+            </div>
+            <div class="security-content">
+              <h4>Two-Factor Authentication</h4>
+              <p>Add an extra layer of security</p>
+            </div>
+            <div class="security-arrow">
+              <i class="icon">→</i>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-card animate-slide-up">
+        <div class="card-header">
+          <h3>Account Statistics</h3>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="icon">📊</i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value">{{ totalTransactions }}</span>
+              <span class="stat-label">Total Transactions</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="icon">💰</i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value">{{ totalIncome }}</span>
+              <span class="stat-label">Total Income</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="icon">💸</i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value">{{ totalExpenses }}</span>
+              <span class="stat-label">Total Expenses</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="icon">📅</i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-value">{{ daysActive }}</span>
+              <span class="stat-label">Days Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

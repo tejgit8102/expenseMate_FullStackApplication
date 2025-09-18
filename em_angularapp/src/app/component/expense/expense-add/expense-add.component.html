@@ -1,0 +1,301 @@
+<div class="expense-add-container">
+  <!-- Background Elements -->
+  <div class="form-background">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+  </div>
+
+  <div class="form-content">
+    <div class="form-card animate-slide-up">
+      <!-- Header Section -->
+      <div class="form-header">
+        <div class="header-content">
+          <div class="form-icon">
+            <i class="icon">💸</i>
+          </div>
+          <div class="header-text">
+            <h1 class="form-title">Add New Expense</h1>
+            <p class="form-subtitle">Record a new expense to track your spending habits</p>
+          </div>
+        </div>
+        <div class="progress-indicator">
+          <div class="progress-step active">
+            <div class="step-number">1</div>
+            <span>Details</span>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step">
+            <div class="step-number">2</div>
+            <span>Review</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Section -->
+      <form [formGroup]="expenseForm" (ngSubmit)="onSubmit()" class="expense-form">
+        <div class="form-sections">
+          <!-- Amount & Date Section -->
+          <div class="form-section">
+            <div class="section-header">
+              <h3>Expense Details</h3>
+              <p>Basic information about your expense</p>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group amount-group">
+                <label for="amount" class="form-label">
+                  <i class="icon">💰</i>
+                  Amount *
+                </label>
+                <div class="amount-input-wrapper">
+                  <div class="currency-symbol">$</div>
+                  <input
+                    type="number"
+                    id="amount"
+                    formControlName="amount"
+                    class="form-input amount-input"
+                    [class.error]="getFieldError('amount')"
+                    placeholder="0.00"
+                    step="0.01"
+                    min="0.01"
+                    (input)="onAmountChange($event)"
+                  />
+                  <div class="amount-suggestions" *ngIf="amountSuggestions.length > 0">
+                    <button 
+                      *ngFor="let suggestion of amountSuggestions" 
+                      type="button"
+                      class="suggestion-chip"
+                      (click)="selectAmount(suggestion)"
+                    >
+                      ${{ suggestion }}
+                    </button>
+                  </div>
+                </div>
+                <div class="error-message" *ngIf="getFieldError('amount')">
+                  <i class="icon">⚠️</i>
+                  {{ getFieldError('amount') }}
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="date" class="form-label">
+                  <i class="icon">📅</i>
+                  Date *
+                </label>
+                <div class="date-input-wrapper">
+                  <input
+                    type="date"
+                    id="date"
+                    formControlName="date"
+                    class="form-input"
+                    [class.error]="getFieldError('date')"
+                  />
+                  <div class="date-helper">
+                    <button type="button" class="date-quick-btn" (click)="setToday()">Today</button>
+                    <button type="button" class="date-quick-btn" (click)="setYesterday()">Yesterday</button>
+                  </div>
+                </div>
+                <div class="error-message" *ngIf="getFieldError('date')">
+                  <i class="icon">⚠️</i>
+                  {{ getFieldError('date') }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description Section -->
+          <div class="form-section">
+            <div class="form-group">
+              <label for="description" class="form-label">
+                <i class="icon">📝</i>
+                Description *
+              </label>
+              <div class="description-input-wrapper">
+                <input
+                  type="text"
+                  id="description"
+                  formControlName="description"
+                  class="form-input"
+                  [class.error]="getFieldError('description')"
+                  placeholder="What did you spend on? (e.g., Groceries at Walmart)"
+                  (input)="onDescriptionChange($event)"
+                />
+                <div class="description-suggestions" *ngIf="descriptionSuggestions.length > 0">
+                  <button 
+                    *ngFor="let suggestion of descriptionSuggestions" 
+                    type="button"
+                    class="suggestion-chip"
+                    (click)="selectDescription(suggestion)"
+                  >
+                    {{ suggestion }}
+                  </button>
+                </div>
+              </div>
+              <div class="error-message" *ngIf="getFieldError('description')">
+                <i class="icon">⚠️</i>
+                {{ getFieldError('description') }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Section -->
+          <div class="form-section">
+            <div class="form-group">
+              <label for="categoryId" class="form-label">
+                <i class="icon">🏷️</i>
+                Category *
+              </label>
+              <div class="category-selector">
+                <select
+                  id="categoryId"
+                  formControlName="categoryId"
+                  class="form-select"
+                  [class.error]="getFieldError('categoryId')"
+                >
+                  <option value="">Choose a category</option>
+                  <option *ngFor="let category of categories" [value]="category.id">
+                    {{ category.name }}
+                  </option>
+                </select>
+                <div class="category-preview" *ngIf="selectedCategory">
+                  <div class="category-icon">{{ selectedCategory.icon || '🏷️' }}</div>
+                  <span>{{ selectedCategory.name }}</span>
+                </div>
+              </div>
+              <div class="error-message" *ngIf="getFieldError('categoryId')">
+                <i class="icon">⚠️</i>
+                {{ getFieldError('categoryId') }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Options -->
+          <div class="form-section">
+            <div class="section-header">
+              <h3>Additional Information</h3>
+              <p>Optional details to help with tracking</p>
+            </div>
+            
+            <div class="form-group">
+              <label for="notes" class="form-label">
+                <i class="icon">📄</i>
+                Notes
+              </label>
+              <textarea
+                id="notes"
+                formControlName="notes"
+                class="form-textarea"
+                placeholder="Any additional notes about this expense..."
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="paymentMethod" class="form-label">
+                  <i class="icon">💳</i>
+                  Payment Method
+                </label>
+                <select
+                  id="paymentMethod"
+                  formControlName="paymentMethod"
+                  class="form-select"
+                >
+                  <option value="">Select payment method</option>
+                  <option value="cash">Cash</option>
+                  <option value="credit_card">Credit Card</option>
+                  <option value="debit_card">Debit Card</option>
+                  <option value="bank_transfer">Bank Transfer</option>
+                  <option value="digital_wallet">Digital Wallet</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="location" class="form-label">
+                  <i class="icon">📍</i>
+                  Location
+                </label>
+                <input
+                  type="text"
+                  id="location"
+                  formControlName="location"
+                  class="form-input"
+                  placeholder="Where did you spend this?"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error Banner -->
+        <div class="error-banner" *ngIf="errorMessage">
+          <div class="error-content">
+            <i class="icon">⚠️</i>
+            <span>{{ errorMessage }}</span>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn btn-secondary btn-large"
+            (click)="onCancel()"
+            [disabled]="isLoading"
+          >
+            <i class="icon">←</i>
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn btn-primary btn-large"
+            [disabled]="expenseForm.invalid || isLoading"
+          >
+            <span *ngIf="isLoading" class="btn-spinner animate-spin"></span>
+            <span *ngIf="!isLoading" class="btn-icon">💸</span>
+            {{ isLoading ? 'Adding Expense...' : 'Add Expense' }}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Quick Add Sidebar -->
+    <div class="quick-add-sidebar">
+      <div class="sidebar-content">
+        <h3>Quick Add</h3>
+        <p>Common expense amounts</p>
+        <div class="quick-amounts">
+          <button 
+            *ngFor="let amount of quickAmounts" 
+            type="button"
+            class="quick-amount-btn"
+            (click)="setQuickAmount(amount)"
+          >
+            ${{ amount }}
+          </button>
+        </div>
+        
+        <div class="recent-expenses" *ngIf="recentExpenses.length > 0">
+          <h4>Recent Expenses</h4>
+          <div class="recent-list">
+            <button 
+              *ngFor="let expense of recentExpenses" 
+              type="button"
+              class="recent-item"
+              (click)="duplicateExpense(expense)"
+            >
+                <div class="recent-icon">💸</div>
+              <div class="recent-info">
+                <span class="recent-desc">{{ expense.description }}</span>
+                <span class="recent-amount">${{ expense.amount }}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,313 @@
+<div class="budget-container">
+  <!-- Background Elements -->
+  <div class="budget-background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <div class="budget-header animate-slide-down">
+    <div class="header-content">
+      <div class="header-text">
+        <div class="header-icon">
+          <i class="icon">🎯</i>
+        </div>
+        <div class="header-info">
+          <h1 class="page-title">Budget Management</h1>
+          <p class="page-subtitle">Set and track your monthly spending limits with smart insights</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button routerLink="/budgets/add" class="btn btn-primary btn-floating">
+          <i class="icon">+</i>
+          <span>Add Budget</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Month Selector -->
+  <div class="month-selector animate-fade-in">
+    <div class="selector-card">
+      <div class="selector-header">
+        <h3>Select Period</h3>
+        <p>Choose the month and year to view budgets</p>
+      </div>
+      <div class="selector-controls">
+        <div class="selector-group">
+          <label for="year" class="selector-label">
+            <i class="icon">📅</i>
+            Year
+          </label>
+          <select id="year" [(ngModel)]="selectedYear" (change)="onMonthChange()" class="selector-input">
+            <option *ngFor="let year of [currentYear - 1, currentYear, currentYear + 1]" [value]="year">
+              {{ year }}
+            </option>
+          </select>
+        </div>
+        <div class="selector-group">
+          <label for="month" class="selector-label">
+            <i class="icon">📆</i>
+            Month
+          </label>
+          <select id="month" [(ngModel)]="selectedMonth" (change)="onMonthChange()" class="selector-input">
+            <option *ngFor="let month of [1,2,3,4,5,6,7,8,9,10,11,12]; let i = index" [value]="month">
+              {{ getMonthName(month) }}
+            </option>
+          </select>
+        </div>
+        <div class="selector-actions">
+          <button (click)="goToCurrentMonth()" class="btn btn-outline btn-sm">
+            <i class="icon">🔄</i>
+            Current Month
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Budget Stats -->
+  <div class="stats-grid animate-fade-in" *ngIf="budgetStats.totalBudgets > 0">
+    <div class="stat-card total-budget-card" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">💰</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>Total Budget</h3>
+          <div class="trend-indicator positive">
+            <i class="icon">↗</i>
+            <span>+5%</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ formatCurrency(budgetStats.totalBudget) }}</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">{{ budgetStats.totalBudgets }} categories</span>
+          <div class="progress-mini">
+            <div class="progress-fill" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card total-spent-card" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">💸</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>Total Spent</h3>
+          <div class="trend-indicator negative">
+            <i class="icon">↗</i>
+            <span>+12%</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ formatCurrency(budgetStats.totalSpent) }}</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">{{ getSpendingPercentage() }}% of budget</span>
+          <div class="progress-mini">
+            <div class="progress-fill" [style.width.%]="getSpendingPercentage()"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card remaining-card" [class.positive]="budgetStats.remaining >= 0" [class.negative]="budgetStats.remaining < 0" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">{{ budgetStats.remaining >= 0 ? '📈' : '📉' }}</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>Remaining</h3>
+          <div class="trend-indicator" [class.positive]="budgetStats.remaining >= 0" [class.negative]="budgetStats.remaining < 0">
+            <i class="icon">{{ budgetStats.remaining >= 0 ? '↗' : '↘' }}</i>
+            <span>{{ budgetStats.remaining >= 0 ? '+8%' : '-15%' }}</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ formatCurrency(budgetStats.remaining) }}</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">{{ budgetStats.remaining >= 0 ? 'On track' : 'Over budget' }}</span>
+          <div class="balance-indicator">
+            <div class="indicator-dot" [class.positive]="budgetStats.remaining >= 0" [class.negative]="budgetStats.remaining < 0"></div>
+            <span>{{ budgetStats.remaining >= 0 ? 'Healthy' : 'Attention Needed' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card exceeded-card" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">⚠️</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>Exceeded</h3>
+          <div class="trend-indicator" [class.negative]="budgetStats.exceededBudgets > 0">
+            <i class="icon">↗</i>
+            <span>{{ budgetStats.exceededBudgets > 0 ? '+' + budgetStats.exceededBudgets : '0' }}</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ budgetStats.exceededBudgets }}</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">categories over limit</span>
+          <div class="exceeded-indicator">
+            <div class="indicator-dot" [class.warning]="budgetStats.exceededBudgets > 0"></div>
+            <span>{{ budgetStats.exceededBudgets > 0 ? 'Needs Review' : 'All Good' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-content">
+      <div class="spinner-large">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <h3>Loading budgets...</h3>
+      <p>Preparing your budget insights</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <div class="error-card">
+      <div class="error-icon">
+        <i class="icon">⚠️</i>
+      </div>
+      <div class="error-content">
+        <h3>Oops! Something went wrong</h3>
+        <p>{{ errorMessage }}</p>
+        <button (click)="loadBudgets()" class="btn btn-primary">
+          <i class="icon">🔄</i>
+          Try Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Budgets Content -->
+  <div *ngIf="!isLoading && !errorMessage" class="budgets-content">
+    <!-- Empty State -->
+    <div *ngIf="budgets.length === 0" class="empty-state animate-fade-in">
+      <div class="empty-content">
+        <div class="empty-icon">
+          <i class="icon">🎯</i>
+        </div>
+        <h3>No budgets set for {{ getMonthName(selectedMonth) }} {{ selectedYear }}</h3>
+        <p>Start managing your finances by setting monthly budgets for different categories</p>
+        <div class="empty-actions">
+          <a routerLink="/budgets/add" class="btn btn-primary btn-large">
+            <i class="icon">+</i>
+            Create Your First Budget
+          </a>
+          <button (click)="goToCurrentMonth()" class="btn btn-outline">
+            <i class="icon">📅</i>
+            View Current Month
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Budgets List -->
+    <div *ngIf="budgets.length > 0" class="budgets-list">
+      <div class="list-header">
+        <h2>Your Budgets</h2>
+        <p>{{ getMonthName(selectedMonth) }} {{ selectedYear }} • {{ budgets.length }} categories</p>
+      </div>
+      
+      <div class="budgets-grid">
+        <div *ngFor="let budget of budgets; let i = index" class="budget-card" [@slideInUp]="i * 0.1">
+          <div class="card-header">
+            <div class="budget-info">
+                <div class="category-icon">{{ getCategoryIcon(budget.categoryName || '') }}</div>
+              <div class="budget-details">
+                <h4>{{ budget.categoryName || 'Uncategorized' }}</h4>
+                <p class="budget-period">{{ getMonthName(budget.month) }} {{ budget.year }}</p>
+              </div>
+            </div>
+            <div class="budget-actions">
+              <button [routerLink]="['/budgets', budget.id, 'edit']" class="action-btn edit-btn" title="Edit Budget">
+                <i class="icon">✏️</i>
+              </button>
+              <button (click)="deleteBudget(budget.id!)" class="action-btn delete-btn" title="Delete Budget">
+                <i class="icon">🗑️</i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="budget-progress">
+            <div class="progress-header">
+              <span class="progress-label">Progress</span>
+              <span class="progress-percentage">{{ getPercentageUsed(budget) | number:'1.0-1' }}%</span>
+            </div>
+            <div class="progress-bar">
+              <div 
+                class="progress-fill" 
+                [style.width.%]="getPercentageUsed(budget)"
+                [class]="getProgressClass(budget)">
+              </div>
+            </div>
+            <div class="progress-amounts">
+              <span class="spent-amount">{{ formatCurrency(budget.spentAmount) }}</span>
+              <span class="total-amount">/ {{ formatCurrency(budget.monthlyLimit) }}</span>
+            </div>
+          </div>
+
+          <div class="budget-details">
+            <div class="detail-row">
+              <div class="detail-item">
+                <span class="detail-label">Remaining</span>
+                <span class="detail-value" [class.negative]="getRemainingAmount(budget) < 0">
+                  {{ formatCurrency(getRemainingAmount(budget)) }}
+                </span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Status</span>
+                <span class="status-badge" [class]="getStatusClass(budget)">
+                  <i class="icon">{{ getStatusIcon(budget) }}</i>
+                  {{ getStatusText(budget) }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="budget.notes" class="budget-notes">
+            <div class="notes-header">
+              <i class="icon">📄</i>
+              <span>Notes</span>
+            </div>
+            <p>{{ budget.notes }}</p>
+          </div>
+
+          <div class="budget-insights" *ngIf="getBudgetInsights(budget)">
+            <div class="insight-item">
+              <i class="icon">💡</i>
+              <span>{{ getBudgetInsights(budget) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

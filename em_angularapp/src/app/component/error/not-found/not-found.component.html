@@ -1,0 +1,106 @@
+<div class="error-container">
+  <!-- Background Elements -->
+  <div class="error-background">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+  </div>
+
+  <div class="error-content">
+    <!-- 404 Animation -->
+    <div class="error-animation">
+      <div class="error-number">
+        <span class="digit">4</span>
+        <span class="digit">0</span>
+        <span class="digit">4</span>
+      </div>
+      <div class="error-icon">
+        <i class="icon">🔍</i>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message">
+      <h1 class="error-title">Page Not Found</h1>
+      <p class="error-subtitle">
+        Oops! The page you're looking for seems to have vanished into thin air. 
+        Don't worry, even the best financial plans sometimes need adjustments!
+      </p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="error-actions">
+      <button routerLink="/dashboard" class="btn btn-primary btn-large">
+        <i class="icon">🏠</i>
+        <span>Go to Dashboard</span>
+      </button>
+      <button (click)="goBack()" class="btn btn-secondary btn-large">
+        <i class="icon">←</i>
+        <span>Go Back</span>
+      </button>
+    </div>
+
+    <!-- Helpful Links -->
+    <div class="helpful-links">
+      <h3>Maybe you were looking for:</h3>
+      <div class="links-grid">
+        <a routerLink="/dashboard" class="help-link">
+          <div class="link-icon">📊</div>
+          <div class="link-content">
+            <h4>Dashboard</h4>
+            <p>View your financial overview</p>
+          </div>
+        </a>
+        <a routerLink="/expenses" class="help-link">
+          <div class="link-icon">💸</div>
+          <div class="link-content">
+            <h4>Expenses</h4>
+            <p>Manage your spending</p>
+          </div>
+        </a>
+        <a routerLink="/incomes" class="help-link">
+          <div class="link-icon">💰</div>
+          <div class="link-content">
+            <h4>Incomes</h4>
+            <p>Track your earnings</p>
+          </div>
+        </a>
+        <a routerLink="/budget" class="help-link">
+          <div class="link-icon">🎯</div>
+          <div class="link-content">
+            <h4>Budget</h4>
+            <p>Set spending limits</p>
+          </div>
+        </a>
+        <a routerLink="/reports" class="help-link">
+          <div class="link-icon">📈</div>
+          <div class="link-content">
+            <h4>Reports</h4>
+            <p>Analyze your finances</p>
+          </div>
+        </a>
+        <a routerLink="/profile" class="help-link">
+          <div class="link-icon">👤</div>
+          <div class="link-content">
+            <h4>Profile</h4>
+            <p>Account settings</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Fun Facts -->
+    <div class="fun-facts">
+      <div class="fact-card">
+        <div class="fact-icon">💡</div>
+        <div class="fact-content">
+          <h4>Did you know?</h4>
+          <p>404 errors were named after room 404 at CERN, where the web was born. Even the internet has its own origin story!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

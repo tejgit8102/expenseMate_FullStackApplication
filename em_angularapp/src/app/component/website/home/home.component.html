@@ -1,0 +1,197 @@
+<div class="home-container">
+  <!-- Background Elements -->
+  <div class="home-background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="gradient-orb orb-4"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <img src="assets/expensemate-logo.svg" alt="ExpenseMate Logo" class="logo-image">
+        </div>
+        <span class="brand-text">ExpenseMate</span>
+      </div>
+      <div class="nav-menu">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#why-us" class="nav-link">Why Us</a>
+        <a href="#footer" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a routerLink="/login" class="btn btn-outline">Login</a>
+        <a routerLink="/register" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <!-- Left: Text -->
+        <div class="hero-text">
+          <h1 class="hero-title">
+            Achieve Financial Clarity,
+            <span class="gradient-text">Effortlessly</span>
+          </h1>
+          <p class="hero-subtitle">
+            ExpenseMate is the all-in-one tracker that empowers you to manage, categorize, and visualize your finances with stunning charts and robust security. Stop guessing, start growing.
+          </p>
+          <div class="hero-actions">
+            <a routerLink="/register" class="btn btn-primary btn-large">
+              <i class="icon">🚀</i> Get Started Free
+            </a>
+            <a href="#features" class="btn btn-outline btn-large">
+              <i class="icon">👁️</i> See How It Works
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Visual Card -->
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="card-header">
+              <div class="card-title">ExpenseMate Dashboard</div>
+              <div class="card-status">
+                <div class="status-dot"></div>
+                <span>Live</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-icon">💰</div>
+                  <div class="stat-info">
+                    <span class="stat-value">$2,450</span>
+                    <span class="stat-label">This Month</span>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon">📊</div>
+                  <div class="stat-info">
+                    <span class="stat-value">$1,200</span>
+                    <span class="stat-label">Expenses</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-preview">
+                <div class="chart-bars">
+                  <div class="bar" style="height: 60%"></div>
+                  <div class="bar" style="height: 80%"></div>
+                  <div class="bar" style="height: 45%"></div>
+                  <div class="bar" style="height: 90%"></div>
+                  <div class="bar" style="height: 70%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Hero Visual -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="features-container">
+      <div class="section-header">
+        <h2 class="section-title">Everything You Need to Take Control</h2>
+        <p class="section-subtitle">Our intuitive interface makes managing your finances a breeze</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of features; let i = index">
+          <div class="feature-icon">
+            <i class="icon">{{ feature.icon }}</i>
+          </div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+          <div class="feature-highlight">{{ feature.highlight }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us Section -->
+  <section id="why-us" class="why-us-section">
+    <div class="why-us-container">
+      <div class="section-header">
+        <h2 class="section-title">Why Choose ExpenseMate?</h2>
+        <p class="section-subtitle">We've built our platform on a foundation of modern, secure, and robust technologies</p>
+      </div>
+      <div class="why-us-grid">
+        <div class="why-card" *ngFor="let reason of whyUs; let i = index">
+          <div class="why-icon">
+            <i class="icon">{{ reason.icon }}</i>
+          </div>
+          <h3 class="why-title">{{ reason.title }}</h3>
+          <p class="why-description">{{ reason.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section id="cta" class="cta-section">
+    <div class="cta-container">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Grow Your Financial Future?</h2>
+        <p class="cta-subtitle">Start tracking your expenses in minutes. It's free to get started.</p>
+        <div class="cta-actions">
+          <a routerLink="/register" class="btn btn-primary btn-large">
+            <i class="icon">🚀</i> Sign Up Now
+          </a>
+          <a routerLink="/login" class="btn btn-outline btn-large">
+            <i class="icon">👤</i> Already have an account?
+          </a>
+        </div>
+        <div class="cta-features">
+          <div class="feature-item">
+            <i class="icon">✓</i>
+            <span>Free forever plan</span>
+          </div>
+          <div class="feature-item">
+            <i class="icon">✓</i>
+            <span>No credit card required</span>
+          </div>
+          <div class="feature-item">
+            <i class="icon">✓</i>
+            <span>Setup in 2 minutes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="brand-info">
+            <div class="brand-icon">
+              <img src="assets/expensemate-logo.svg" alt="ExpenseMate Logo" class="logo-image">
+            </div>
+            <span class="brand-text">ExpenseMate</span>
+          </div>
+          <p class="brand-description">
+            Financial clarity, effortlessly. Your personal guide to smarter spending and saving.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          <p>© 2025 ExpenseMate. All Rights Reserved.</p>
+        </div>
+        <div class="footer-contact">
+          <a href="mailto:support@expense-mate.com">
+            <i class="icon">📧</i> support&#64;expense-mate.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

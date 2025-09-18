@@ -1,0 +1,574 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "ExpenseMate API Tests",
+  "dateExported": "2024-01-01T00:00:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "id": "auth-folder",
+      "name": "Authentication",
+      "containerId": "",
+      "created": "2024-01-01T00:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "id": "user-folder",
+      "name": "User Management",
+      "containerId": "",
+      "created": "2024-01-01T00:00:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "id": "expense-folder",
+      "name": "Expense Management",
+      "containerId": "",
+      "created": "2024-01-01T00:00:00.000Z",
+      "sortNum": 30000
+    },
+    {
+      "id": "income-folder",
+      "name": "Income Management",
+      "containerId": "",
+      "created": "2024-01-01T00:00:00.000Z",
+      "sortNum": 40000
+    },
+    {
+      "id": "budget-folder",
+      "name": "Budget Management",
+      "containerId": "",
+      "created": "2024-01-01T00:00:00.000Z",
+      "sortNum": 50000
+    },
+    {
+      "id": "category-folder",
+      "name": "Category Management",
+      "containerId": "",
+      "created": "2024-01-01T00:00:00.000Z",
+      "sortNum": 60000
+    }
+  ],
+  "requests": [
+    {
+      "id": "register-user",
+      "name": "Register User",
+      "url": "http://localhost:9090/api/auth/register",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"confirmPassword\": \"password123\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "login-user",
+      "name": "Login User",
+      "url": "http://localhost:9090/api/auth/login",
+      "method": "POST",
+      "sortNum": 10001,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "forgot-password",
+      "name": "Forgot Password",
+      "url": "http://localhost:9090/api/auth/forgot-password",
+      "method": "POST",
+      "sortNum": 10002,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"test@example.com\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "reset-password",
+      "name": "Reset Password",
+      "url": "http://localhost:9090/api/auth/reset-password",
+      "method": "POST",
+      "sortNum": 10003,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"test@example.com\",\n  \"newPassword\": \"newpassword123\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "get-current-user",
+      "name": "Get Current User",
+      "url": "http://localhost:9090/api/auth/me",
+      "method": "GET",
+      "sortNum": 10004,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "auth-folder"
+    },
+    {
+      "id": "get-all-users",
+      "name": "Get All Users",
+      "url": "http://localhost:9090/api/users",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "user-folder"
+    },
+    {
+      "id": "get-user-by-id",
+      "name": "Get User by ID",
+      "url": "http://localhost:9090/api/users/1",
+      "method": "GET",
+      "sortNum": 20001,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "user-folder"
+    },
+    {
+      "id": "update-user",
+      "name": "Update User",
+      "url": "http://localhost:9090/api/users/1",
+      "method": "PUT",
+      "sortNum": 20002,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Updated User Name\",\n  \"email\": \"updated@example.com\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "user-folder"
+    },
+    {
+      "id": "delete-user",
+      "name": "Delete User",
+      "url": "http://localhost:9090/api/users/1",
+      "method": "DELETE",
+      "sortNum": 20003,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "user-folder"
+    },
+    {
+      "id": "create-expense",
+      "name": "Create Expense",
+      "url": "http://localhost:9090/api/expenses",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"amount\": 50.00,\n  \"description\": \"Lunch at restaurant\",\n  \"categoryId\": 1,\n  \"date\": \"2024-01-15\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "expense-folder"
+    },
+    {
+      "id": "get-all-expenses",
+      "name": "Get All Expenses",
+      "url": "http://localhost:9090/api/expenses",
+      "method": "GET",
+      "sortNum": 30001,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [],
+      "params": [
+        {
+          "name": "page",
+          "value": "0"
+        },
+        {
+          "name": "size",
+          "value": "10"
+        }
+      ],
+      "containerId": "expense-folder"
+    },
+    {
+      "id": "get-expense-by-id",
+      "name": "Get Expense by ID",
+      "url": "http://localhost:9090/api/expenses/1",
+      "method": "GET",
+      "sortNum": 30002,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "expense-folder"
+    },
+    {
+      "id": "update-expense",
+      "name": "Update Expense",
+      "url": "http://localhost:9090/api/expenses/1",
+      "method": "PUT",
+      "sortNum": 30003,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"amount\": 75.00,\n  \"description\": \"Updated lunch at restaurant\",\n  \"categoryId\": 1,\n  \"date\": \"2024-01-15\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "expense-folder"
+    },
+    {
+      "id": "delete-expense",
+      "name": "Delete Expense",
+      "url": "http://localhost:9090/api/expenses/1",
+      "method": "DELETE",
+      "sortNum": 30004,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "expense-folder"
+    },
+    {
+      "id": "create-income",
+      "name": "Create Income",
+      "url": "http://localhost:9090/api/incomes",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"amount\": 5000.00,\n  \"description\": \"Monthly salary\",\n  \"type\": \"SALARY\",\n  \"date\": \"2024-01-01\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "income-folder"
+    },
+    {
+      "id": "get-all-incomes",
+      "name": "Get All Incomes",
+      "url": "http://localhost:9090/api/incomes",
+      "method": "GET",
+      "sortNum": 40001,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [],
+      "params": [
+        {
+          "name": "page",
+          "value": "0"
+        },
+        {
+          "name": "size",
+          "value": "10"
+        }
+      ],
+      "containerId": "income-folder"
+    },
+    {
+      "id": "create-budget",
+      "name": "Create Budget",
+      "url": "http://localhost:9090/api/budgets",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Monthly Food Budget\",\n  \"amount\": 500.00,\n  \"categoryId\": 1,\n  \"startDate\": \"2024-01-01\",\n  \"endDate\": \"2024-01-31\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "budget-folder"
+    },
+    {
+      "id": "get-all-budgets",
+      "name": "Get All Budgets",
+      "url": "http://localhost:9090/api/budgets",
+      "method": "GET",
+      "sortNum": 50001,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "budget-folder"
+    },
+    {
+      "id": "create-category",
+      "name": "Create Category",
+      "url": "http://localhost:9090/api/categories",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Food & Dining\",\n  \"description\": \"Expenses related to food and dining\",\n  \"type\": \"EXPENSE\"\n}",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "category-folder"
+    },
+    {
+      "id": "get-all-categories",
+      "name": "Get All Categories",
+      "url": "http://localhost:9090/api/categories",
+      "method": "GET",
+      "sortNum": 60001,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwt_token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "",
+        "form": []
+      },
+      "tests": [],
+      "params": [],
+      "containerId": "category-folder"
+    }
+  ],
+  "environments": [
+    {
+      "id": "base-env",
+      "name": "Base Environment",
+      "data": [
+        {
+          "name": "base_url",
+          "value": "http://localhost:9090"
+        },
+        {
+          "name": "jwt_token",
+          "value": ""
+        }
+      ],
+      "isActive": true,
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "sortNum": 10000
+    }
+  ]
+}

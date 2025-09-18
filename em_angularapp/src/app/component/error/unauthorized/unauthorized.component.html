@@ -1,0 +1,119 @@
+<div class="error-container">
+  <!-- Background Elements -->
+  <div class="error-background">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+  </div>
+
+  <div class="error-content">
+    <!-- 403 Animation -->
+    <div class="error-animation">
+      <div class="error-number">
+        <span class="digit">4</span>
+        <span class="digit">0</span>
+        <span class="digit">3</span>
+      </div>
+      <div class="error-icon">
+        <i class="icon">🔒</i>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message">
+      <h1 class="error-title">Access Denied</h1>
+      <p class="error-subtitle">
+        Oops! You don't have permission to access this page. 
+        It's like trying to access someone else's financial records - we need to keep things secure!
+      </p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="error-actions">
+      <button routerLink="/dashboard" class="btn btn-primary btn-large">
+        <i class="icon">🏠</i>
+        <span>Go to Dashboard</span>
+      </button>
+      <button (click)="goBack()" class="btn btn-secondary btn-large">
+        <i class="icon">←</i>
+        <span>Go Back</span>
+      </button>
+      <button routerLink="/login" class="btn btn-outline btn-large">
+        <i class="icon">🔑</i>
+        <span>Sign In</span>
+      </button>
+    </div>
+
+    <!-- Security Info -->
+    <div class="security-info">
+      <div class="security-card">
+        <div class="security-icon">
+          <i class="icon">🛡️</i>
+        </div>
+        <div class="security-content">
+          <h4>Why am I seeing this?</h4>
+          <p>This page requires special permissions that your current account doesn't have. This could be because:</p>
+          <ul>
+            <li>You need to sign in with a different account</li>
+            <li>Your session has expired</li>
+            <li>You don't have the required role or permissions</li>
+            <li>The page is temporarily restricted</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Helpful Links -->
+    <div class="helpful-links">
+      <h3>What would you like to do?</h3>
+      <div class="links-grid">
+        <a routerLink="/dashboard" class="help-link">
+          <div class="link-icon">📊</div>
+          <div class="link-content">
+            <h4>Dashboard</h4>
+            <p>View your financial overview</p>
+          </div>
+        </a>
+        <a routerLink="/profile" class="help-link">
+          <div class="link-icon">👤</div>
+          <div class="link-content">
+            <h4>Profile</h4>
+            <p>Check your account settings</p>
+          </div>
+        </a>
+        <a routerLink="/login" class="help-link">
+          <div class="link-icon">🔑</div>
+          <div class="link-content">
+            <h4>Sign In</h4>
+            <p>Access your account</p>
+          </div>
+        </a>
+        <a routerLink="/register" class="help-link">
+          <div class="link-icon">📝</div>
+          <div class="link-content">
+            <h4>Sign Up</h4>
+            <p>Create a new account</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Contact Support -->
+    <div class="support-section">
+      <div class="support-card">
+        <div class="support-icon">💬</div>
+        <div class="support-content">
+          <h4>Still having trouble?</h4>
+          <p>If you believe this is an error, please contact our support team.</p>
+          <button class="btn btn-outline">
+            <i class="icon">📧</i>
+            Contact Support
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

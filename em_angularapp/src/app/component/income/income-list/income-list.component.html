@@ -1,0 +1,275 @@
+<div class="income-list-container">
+  <!-- Background Elements -->
+  <div class="income-background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <div class="income-header animate-slide-down">
+    <div class="header-content">
+      <div class="header-text">
+        <div class="header-icon">
+          <i class="icon">💰</i>
+        </div>
+        <div class="header-info">
+          <h1 class="page-title">Income Management</h1>
+          <p class="page-subtitle">Track and manage your income sources for better financial planning</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button routerLink="/incomes/add" class="btn btn-primary btn-floating">
+          <i class="icon">+</i>
+          <span>Add Income</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Stats -->
+  <div class="summary-stats animate-fade-in">
+    <div class="stat-card total-income-card" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">💰</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>Total Income</h3>
+          <div class="trend-indicator positive">
+            <i class="icon">↗</i>
+            <span>+15%</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ formatCurrency(totalAmount) }}</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">This month</span>
+          <div class="progress-mini">
+            <div class="progress-fill" style="width: 75%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card transaction-count-card" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">📊</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>Transactions</h3>
+          <div class="trend-indicator positive">
+            <i class="icon">↗</i>
+            <span>+3</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ incomes.length }}</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">Total recorded</span>
+          <div class="transaction-indicator">
+            <div class="indicator-dot positive"></div>
+            <span>Active</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card average-income-card" [@slideInUp]>
+      <div class="card-background"></div>
+      <div class="stat-icon">
+        <div class="icon-wrapper">
+          <i class="icon">📈</i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-header">
+          <h3>Average Income</h3>
+          <div class="trend-indicator positive">
+            <i class="icon">↗</i>
+            <span>+8%</span>
+          </div>
+        </div>
+        <p class="stat-amount">{{ formatCurrency(getAverageIncome()) }}</p>
+        <div class="stat-details">
+          <span class="stat-subtitle">Per transaction</span>
+          <div class="average-indicator">
+            <div class="indicator-dot positive"></div>
+            <span>Growing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="filters-section animate-slide-up">
+    <div class="filters-card">
+      <div class="search-bar">
+        <div class="search-input-wrapper">
+          <i class="icon">🔍</i>
+          <input
+            type="text"
+            placeholder="Search incomes..."
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()"
+            class="search-input"
+          />
+        </div>
+      </div>
+      <div class="filter-controls">
+        <select [(ngModel)]="selectedSource" (change)="onFilterChange()" class="filter-select">
+          <option value="">All Sources</option>
+          <option value="salary">Salary</option>
+          <option value="freelance">Freelance</option>
+          <option value="investment">Investment</option>
+          <option value="business">Business</option>
+          <option value="rental">Rental</option>
+          <option value="bonus">Bonus</option>
+          <option value="other">Other</option>
+        </select>
+        <select [(ngModel)]="sortBy" (change)="onSortChange()" class="filter-select">
+          <option value="date">Sort by Date</option>
+          <option value="amount">Sort by Amount</option>
+          <option value="source">Sort by Source</option>
+        </select>
+        <button (click)="clearFilters()" class="btn btn-outline btn-sm">
+          <i class="icon">🔄</i>
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-content">
+      <div class="spinner-large">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <h3>Loading incomes...</h3>
+      <p>Preparing your income data</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <div class="error-card">
+      <div class="error-icon">
+        <i class="icon">⚠️</i>
+      </div>
+      <div class="error-content">
+        <h3>Oops! Something went wrong</h3>
+        <p>{{ errorMessage }}</p>
+        <button (click)="loadIncomes()" class="btn btn-primary">
+          <i class="icon">🔄</i>
+          Try Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Incomes Content -->
+  <div *ngIf="!isLoading && !errorMessage" class="incomes-content">
+    <!-- Empty State -->
+    <div *ngIf="incomes.length === 0" class="empty-state animate-fade-in">
+      <div class="empty-content">
+        <div class="empty-icon">
+          <i class="icon">💰</i>
+        </div>
+        <h3>No incomes recorded yet</h3>
+        <p>Start tracking your income sources to build a complete financial picture</p>
+        <div class="empty-actions">
+          <a routerLink="/incomes/add" class="btn btn-primary btn-large">
+            <i class="icon">+</i>
+            Add Your First Income
+          </a>
+          <button (click)="loadIncomes()" class="btn btn-outline">
+            <i class="icon">🔄</i>
+            Refresh
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Incomes List -->
+    <div *ngIf="incomes.length > 0" class="incomes-list">
+      <div class="list-header">
+        <h2>Your Incomes</h2>
+        <p>{{ filteredIncomes.length }} of {{ incomes.length }} transactions</p>
+      </div>
+      
+      <div class="incomes-grid">
+        <div *ngFor="let income of filteredIncomes; let i = index" class="income-card" [@slideInUp]="i * 0.1">
+          <div class="card-header">
+            <div class="income-info">
+              <div class="source-icon">{{ getSourceIcon(income.source) }}</div>
+              <div class="income-details">
+                <h4>{{ income.description }}</h4>
+                <p class="income-source">{{ getSourceLabel(income.source) }}</p>
+              </div>
+            </div>
+            <div class="income-actions">
+              <button [routerLink]="['/incomes', income.id]" class="action-btn view-btn" title="View Details">
+                <i class="icon">👁️</i>
+              </button>
+              <button [routerLink]="['/incomes', income.id, 'edit']" class="action-btn edit-btn" title="Edit Income">
+                <i class="icon">✏️</i>
+              </button>
+              <button (click)="deleteIncome(income.id!)" class="action-btn delete-btn" title="Delete Income">
+                <i class="icon">🗑️</i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="income-amount">
+            <span class="amount">{{ formatCurrency(income.amount) }}</span>
+            <div class="amount-trend">
+              <i class="icon">↗</i>
+            </div>
+          </div>
+
+          <div class="income-meta">
+            <div class="meta-item">
+              <i class="icon">📅</i>
+              <span>{{ formatDate(income.date) }}</span>
+            </div>
+            <div class="meta-item" *ngIf="income.frequency">
+              <i class="icon">🔄</i>
+              <span>{{ getFrequencyLabel(income.frequency) }}</span>
+            </div>
+            <div class="meta-item" *ngIf="income.taxable !== undefined">
+              <i class="icon">📊</i>
+              <span>{{ income.taxable ? 'Taxable' : 'Non-taxable' }}</span>
+            </div>
+          </div>
+
+          <div *ngIf="income.notes" class="income-notes">
+            <div class="notes-header">
+              <i class="icon">📄</i>
+              <span>Notes</span>
+            </div>
+            <p>{{ income.notes }}</p>
+          </div>
+
+          <div class="income-insights" *ngIf="getIncomeInsights(income)">
+            <div class="insight-item">
+              <i class="icon">💡</i>
+              <span>{{ getIncomeInsights(income) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
